@@ -1,36 +1,25 @@
-const cors = require('cors');
+// const cors = require('cors');
 const express = require('express');
+const path = require("node:path");
+
+
+const indexRouter = require('./indexRouter')
 const app = express();
+const PORT = 8080;
 
-app.use(cors({
-  origin: ['http://localhost:5500', 'http://127.0.0.1:5500']
-}))
+// app.use(cors({
+//   origin: ['http://localhost:5500', 'http://127.0.0.1:5500']
+// }))
 
-app.use(express.json());
+// app.use(express.json());
 
-const messages = [
-  {
-    text: "Hi there!",
-    user: "Amando",
-    added: new Date()
-  },
-  {
-    text: "Hello World!",
-    user: "Charles",
-    added: new Date()
-  }
-];
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+
+app.use('/', indexRouter)
 
 
-app.get('/', (req, res) => {
-
-})
-
-app.get('/new', (req, res) => {
-
-})
-
-app.listen(3000, (error) => {
+app.listen(PORT, (error) => {
   console.log('The server is running')
   if (error) {
     throw error;
