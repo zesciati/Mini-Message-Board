@@ -34,5 +34,16 @@ indexRouter.post('/new', (req, res) => {
   res.redirect("/")
 })
 
+indexRouter.get('/message/:id', (req, res) =>{
+  const messageId = req.params.id;
+  const selectedMessage  = messages[messageId];
+
+  if(!selectedMessage){
+    return res.status(404).send("Message Not Found");
+  }
+
+  res.render("detail", {title: "Message Details", message: selectedMessage});
+})
+
 
 module.exports = indexRouter;

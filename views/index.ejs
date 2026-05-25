@@ -10,11 +10,12 @@
   <!-- <% const animals = ["Cat", "Dog", "Lemur", "Hawk"] %> -->
 
   <ul>
-    <% messages.map((message)=> { %>
-      <li>
+    <% messages.forEach((message, index)=> { %>
+      <li style="margin-bottom: 1rem;">
         <%= message.user %> :
         "<%= message.text %>" <br>
-        <%= message.added %>
+        <%= message.added %> <br>
+        <a href="/message/<%= index%>">more detail</a>
       </li>
       <% }) %>
   </ul>
