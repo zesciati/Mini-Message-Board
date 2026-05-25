@@ -2,17 +2,23 @@
 <html lang="en">
 
 <body>
-  <h1><%= title%></h1>
-  
-<!-- <% const animals = ["Cat", "Dog", "Lemur", "Hawk"] %> -->
+  <h1>
+    <%= title%>
+  </h1>
+  <a href="/new">Add New Messsage</a>
+  <hr>
+  <!-- <% const animals = ["Cat", "Dog", "Lemur", "Hawk"] %> -->
 
-<ul>
-  <% messages.map((message) => { %>
-    <li><%= message.user %></li>
-    <li><%= message.text %></li>
-    <li><%= message.added %></li>
-  <% }) %>
-</ul>
+  <ul>
+    <% messages.map((message)=> { %>
+      <li>
+        <%= message.user %> :
+        "<%= message.text %>" <br>
+        <%= message.added %>
+      </li>
+      <% }) %>
+  </ul>
 
 </body>
+
 </html>
